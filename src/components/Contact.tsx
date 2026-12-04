@@ -81,7 +81,7 @@ export default function Contact() {
         {/* Top Row: Title on Left, Short Note on Right */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 md:mb-20 gap-6">
           <div>
-            <span className="block font-[Amiko] font-bold text-[10px] md:text-xs uppercase tracking-[0.15em] text-[#F28C38] mb-3">
+            <span className="block font-[Amiko] font-bold text-[11px] md:text-xs uppercase tracking-[0.15em] text-[#F28C38] mb-3">
               Get In Touch
             </span>
             <h2 className="font-[Anton] text-[52px] md:text-[82px] leading-[0.95] uppercase text-[#234A5C]">
@@ -89,22 +89,22 @@ export default function Contact() {
             </h2>
           </div>
 
-          <p className="font-[Amiko] text-[13px] md:text-[14px] leading-[1.6] text-[#234A5C]/75 max-w-[360px] md:text-right">
+          <p className="font-[Amiko] text-[14px] md:text-[15px] leading-[1.65] text-[#234A5C]/90 max-w-[390px] md:text-right">
             Have a project in mind, a freelance opportunity, or a role to
             discuss? Send a message and let’s talk.
           </p>
         </div>
 
         {isSent ? (
-          <div className="border-t border-b border-[#3F605D]/30 py-14 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="border-t-2 border-b-2 border-[#3F605D]/40 py-14 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div>
-              <span className="block font-[Amiko] text-[10px] font-bold uppercase tracking-[0.15em] text-[#F28C38] mb-2">
+              <span className="block font-[Amiko] text-[11px] font-bold uppercase tracking-[0.15em] text-[#F28C38] mb-2">
                 Delivered
               </span>
               <h3 className="font-[Anton] text-[32px] md:text-[42px] uppercase text-[#234A5C] leading-none mb-2">
                 Message Received
               </h3>
-              <p className="font-[Amiko] text-[14px] text-[#3F605D] font-medium">
+              <p className="font-[Amiko] text-[15px] text-[#3F605D] font-semibold">
                 Thanks for reaching out — I’ll review your note and get back to
                 you shortly.
               </p>
@@ -113,7 +113,7 @@ export default function Contact() {
             <button
               type="button"
               onClick={() => setIsSent(false)}
-              className="inline-flex items-center justify-center rounded-full bg-[#234A5C] px-8 py-3.5 font-[Amiko] text-[11px] font-bold uppercase tracking-[0.15em] text-[#FFF8E5] transition-all duration-300 hover:bg-[#F28C38] cursor-pointer"
+              className="inline-flex items-center justify-center rounded-full bg-[#234A5C] px-8 py-3.5 font-[Amiko] text-[12px] font-bold uppercase tracking-[0.15em] text-[#FFF8E5] transition-all duration-300 hover:bg-[#F28C38] cursor-pointer"
             >
               Send Another
             </button>
@@ -126,7 +126,7 @@ export default function Contact() {
                 <div className="flex flex-col">
                   <label
                     htmlFor="name"
-                    className="font-[Amiko] text-[10px] font-bold uppercase tracking-[0.14em] text-[#234A5C]/60 mb-2"
+                    className="font-[Amiko] text-[12px] md:text-[13px] font-bold uppercase tracking-[0.12em] text-[#234A5C] mb-2"
                   >
                     Your Name
                   </label>
@@ -135,12 +135,12 @@ export default function Contact() {
                     type="text"
                     {...register("name")}
                     placeholder="Lana Shotashvili"
-                    className={`w-full bg-transparent border-b ${
-                      errors.name ? "border-red-500" : "border-[#234A5C]/25"
-                    } py-3 font-[Amiko] text-[14px] text-[#234A5C] placeholder:text-[#234A5C]/30 focus:border-[#F28C38] focus:outline-none transition-colors duration-300`}
+                    className={`w-full bg-transparent border-b-2 ${
+                      errors.name ? "border-red-500" : "border-[#234A5C]/45"
+                    } py-3 font-[Amiko] text-[15px] md:text-[16px] font-medium text-[#234A5C] placeholder:text-[#234A5C]/50 focus:border-[#F28C38] focus:outline-none transition-colors duration-300`}
                   />
                   {errors.name && (
-                    <p className="mt-1.5 font-[Amiko] text-[13px] font-medium text-red-600">
+                    <p className="mt-1.5 font-[Amiko] text-[12px] font-semibold text-red-600">
                       {errors.name.message}
                     </p>
                   )}
@@ -149,7 +149,7 @@ export default function Contact() {
                 <div className="flex flex-col">
                   <label
                     htmlFor="email"
-                    className="font-[Amiko] text-[10px] font-bold uppercase tracking-[0.14em] text-[#234A5C]/60 mb-2"
+                    className="font-[Amiko] text-[12px] md:text-[13px] font-bold uppercase tracking-[0.12em] text-[#234A5C] mb-2"
                   >
                     Email Address
                   </label>
@@ -158,12 +158,12 @@ export default function Contact() {
                     type="email"
                     {...register("email")}
                     placeholder="hello@example.com"
-                    className={`w-full bg-transparent border-b ${
-                      errors.email ? "border-red-500" : "border-[#234A5C]/25"
-                    } py-3 font-[Amiko] text-[14px] text-[#234A5C] placeholder:text-[#234A5C]/30 focus:border-[#F28C38] focus:outline-none transition-colors duration-300`}
+                    className={`w-full bg-transparent border-b-2 ${
+                      errors.email ? "border-red-500" : "border-[#234A5C]/45"
+                    } py-3 font-[Amiko] text-[15px] md:text-[16px] font-medium text-[#234A5C] placeholder:text-[#234A5C]/50 focus:border-[#F28C38] focus:outline-none transition-colors duration-300`}
                   />
                   {errors.email && (
-                    <p className="mt-1.5 font-[Amiko] text-[11px] font-medium text-red-600">
+                    <p className="mt-1.5 font-[Amiko] text-[12px] font-semibold text-red-600">
                       {errors.email.message}
                     </p>
                   )}
@@ -172,7 +172,7 @@ export default function Contact() {
                 <div className="flex flex-col">
                   <label
                     htmlFor="subject"
-                    className="font-[Amiko] text-[10px] font-bold uppercase tracking-[0.14em] text-[#234A5C]/60 mb-2"
+                    className="font-[Amiko] text-[12px] md:text-[13px] font-bold uppercase tracking-[0.12em] text-[#234A5C] mb-2"
                   >
                     Subject / Project Type
                   </label>
@@ -181,12 +181,12 @@ export default function Contact() {
                     type="text"
                     {...register("subject")}
                     placeholder="Web Development / Collaboration"
-                    className={`w-full bg-transparent border-b ${
-                      errors.subject ? "border-red-500" : "border-[#234A5C]/25"
-                    } py-3 font-[Amiko] text-[14px] text-[#234A5C] placeholder:text-[#234A5C]/30 focus:border-[#F28C38] focus:outline-none transition-colors duration-300`}
+                    className={`w-full bg-transparent border-b-2 ${
+                      errors.subject ? "border-red-500" : "border-[#234A5C]/45"
+                    } py-3 font-[Amiko] text-[15px] md:text-[16px] font-medium text-[#234A5C] placeholder:text-[#234A5C]/50 focus:border-[#F28C38] focus:outline-none transition-colors duration-300`}
                   />
                   {errors.subject && (
-                    <p className="mt-1.5 font-[Amiko] text-[11px] font-medium text-red-600">
+                    <p className="mt-1.5 font-[Amiko] text-[12px] font-semibold text-red-600">
                       {errors.subject.message}
                     </p>
                   )}
@@ -198,7 +198,7 @@ export default function Contact() {
                 <div className="flex flex-col h-full">
                   <label
                     htmlFor="message"
-                    className="font-[Amiko] text-[10px] font-bold uppercase tracking-[0.14em] text-[#234A5C]/60 mb-2"
+                    className="font-[Amiko] text-[12px] md:text-[13px] font-bold uppercase tracking-[0.12em] text-[#234A5C] mb-2"
                   >
                     Your Message
                   </label>
@@ -207,12 +207,12 @@ export default function Contact() {
                     rows={6}
                     {...register("message")}
                     placeholder="Tell me about your project, timeline, or idea..."
-                    className={`w-full flex-1 bg-transparent border-b ${
-                      errors.message ? "border-red-500" : "border-[#234A5C]/25"
-                    } py-3 font-[Amiko] text-[14px] text-[#234A5C] placeholder:text-[#234A5C]/30 focus:border-[#F28C38] focus:outline-none transition-colors duration-300 resize-none`}
+                    className={`w-full flex-1 bg-transparent border-b-2 ${
+                      errors.message ? "border-red-500" : "border-[#234A5C]/45"
+                    } py-3 font-[Amiko] text-[15px] md:text-[16px] font-medium text-[#234A5C] placeholder:text-[#234A5C]/50 focus:border-[#F28C38] focus:outline-none transition-colors duration-300 resize-none`}
                   />
                   {errors.message && (
-                    <p className="mt-1.5 font-[Amiko] text-[11px] font-medium text-red-600">
+                    <p className="mt-1.5 font-[Amiko] text-[12px] font-semibold text-red-600">
                       {errors.message.message}
                     </p>
                   )}
@@ -223,14 +223,14 @@ export default function Contact() {
             {/* Bottom-Right Orange Pill Button */}
             <div className="mt-12 flex flex-col sm:flex-row items-end sm:items-center justify-end gap-4">
               {submitError && (
-                <span className="font-[Amiko] text-[12px] font-medium text-red-600">
+                <span className="font-[Amiko] text-[13px] font-semibold text-red-600">
                   {submitError}
                 </span>
               )}
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="inline-flex items-center justify-center rounded-full bg-[#F28C38] px-10 py-3.5 font-[Amiko] text-[11px] font-bold uppercase tracking-[0.15em] text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#234A5C] hover:shadow-lg disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
+                className="inline-flex items-center justify-center rounded-full bg-[#F28C38] px-11 py-4 font-[Amiko] text-[12px] font-bold uppercase tracking-[0.15em] text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#234A5C] hover:shadow-lg disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
               >
                 {isSubmitting ? "Sending..." : "Send"}
               </button>
