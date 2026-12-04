@@ -1,4 +1,5 @@
 import About from "./components/About";
+import Contact from "./components/Contact";
 import Education from "./components/Education";
 import Experience from "./components/Experience";
 import Header from "./components/Header";
@@ -16,6 +17,7 @@ const App = () => {
       <Skills />
       <Education />
       <About />
+      <Contact />
     </div>
   );
 };

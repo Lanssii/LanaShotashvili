@@ -17,6 +17,13 @@ body {
   font-style: normal;
 }
 
+.plus-jakarta-sans-uniquifier {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
 @utility custom-container {
   @apply max-w-300 w-full flex justify-center items-center mx-auto;
 }
