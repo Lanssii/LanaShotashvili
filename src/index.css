@@ -20,3 +20,7 @@ body {
 @utility custom-container {
   @apply max-w-300 w-full flex justify-center items-center mx-auto;
 }
+
+html {
+  scroll-behavior: smooth;
+}

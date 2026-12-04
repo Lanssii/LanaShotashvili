@@ -12,7 +12,7 @@ const Hero = () => {
   return (
     <>
       {/* --- Section with Img and role title --- */}
-      <section className="bg-[#FFF8E5] w-full relative overflow-hidden flex justify-center border-b border-[#d6d3cc]/50">
+      <section className="bg-[#FFF8E5] w-full relative overflow-hidden flex justify-center">
         <div className="relative w-full max-w-[1350px] h-[85vh] min-h-[550px] max-h-[740px] flex flex-col justify-between">
           <div
             className={`relative z-20 w-full pt-[30%] md:pt-[40%] lg:pt-[20%] pl-[40px] md:pl-[80px] flex flex-col items-start pointer-events-none transition-all duration-1000 ease-out ${
@@ -31,9 +31,9 @@ const Hero = () => {
 
           {/* Hero img with animation */}
           <img
-            src="/images/hero-img.png"
+            src="/images/hero-me.png"
             alt="Lana"
-            className={`absolute bottom-0 left-1/2 -translate-x-1/2 z-10 h-[75%] sm:h-[80%] md:h-[95%] w-auto max-w-none object-cover object-top grayscale contrast-[1.15] pointer-events-none transition-all duration-1000 delay-200 ease-out ${
+            className={`absolute bottom-0 left-1/2 -translate-x-1/2 z-10 h-[75%] sm:h-[80%] md:h-[95%] w-auto max-w-none object-cover object-top brightness-[1.06] contrast-[0.96] pointer-events-none transition-all duration-1000 delay-200 ease-out ${
               isLoaded ? "opacity-100 scale-100" : "opacity-0 scale-95"
             }`}
           />
@@ -51,6 +51,8 @@ const Hero = () => {
             </h1>
           </div>
         </div>
+
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-28 bg-gradient-to-t from-[#FFF8E5] via-[#FFF8E5]/70 to-transparent" />
       </section>
 
       {/* --- Section with Documents and Social Links --- */}

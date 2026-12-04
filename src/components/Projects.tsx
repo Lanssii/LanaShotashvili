@@ -4,7 +4,10 @@ export default function Projects() {
   const [featuredProject, ...gridProjects] = projects;
 
   return (
-    <section className="bg-[#FFF8E5] w-full py-20 px-4 md:px-[50px] flex justify-center border-b border-[#d6d3cc]/50">
+    <section
+      className="bg-[#FFF8E5] w-full py-20 px-4 md:px-[50px] flex justify-center border-b border-[#d6d3cc]/50"
+      id="projects"
+    >
       <div className="w-full max-w-[1350px]">
         <div className="flex justify-between items-center mb-10 md:mb-16">
           <span className="font-[Amiko] font-bold text-[#F28C38] text-[10px] md:text-xs uppercase tracking-[0.2em]">

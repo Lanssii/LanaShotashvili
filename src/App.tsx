@@ -1,3 +1,4 @@
+import Education from "./components/Education";
 import Experience from "./components/Experience";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
@@ -12,6 +13,7 @@ const App = () => {
       <Projects />
       <Experience />
       <Skills />
+      <Education />
     </div>
   );
 };
