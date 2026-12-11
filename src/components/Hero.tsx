@@ -1,12 +1,18 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 
 const Hero = () => {
-  // state for animation
   const [isLoaded, setIsLoaded] = useState(false);
+  const [imgReady, setImgReady] = useState(false);
+  const imgRef = useRef<HTMLImageElement | null>(null);
 
   useEffect(() => {
-    const timer = setTimeout(() => setIsLoaded(true), 100);
-    return () => clearTimeout(timer);
+    const frame = requestAnimationFrame(() => setIsLoaded(true));
+
+    if (imgRef.current?.complete) {
+      setImgReady(true);
+    }
+
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   return (
@@ -15,10 +21,10 @@ const Hero = () => {
       <section className="bg-[#FFF8E5] w-full relative overflow-hidden flex justify-center">
         <div className="relative w-full max-w-[1350px] h-[85vh] min-h-[550px] max-h-[740px] flex flex-col justify-between">
           <div
-            className={`relative z-20 w-full pt-[30%] md:pt-[40%] lg:pt-[20%] pl-[40px] md:pl-[80px] flex flex-col items-start pointer-events-none transition-all duration-1000 ease-out ${
+            className={`relative z-20 w-full pt-[30%] md:pt-[40%] lg:pt-[20%] pl-[40px] md:pl-[80px] flex flex-col items-start pointer-events-none transition-all duration-700 ease-out ${
               isLoaded
                 ? "opacity-100 translate-x-0"
-                : "opacity-0 -translate-x-16"
+                : "opacity-0 -translate-x-12"
             }`}
           >
             <span className="font-[Amiko] font-bold text-[#F28C38] text-[10px] md:text-[14px] uppercase tracking-[0.1em] ml-1 mb-1 md:mb-2">
@@ -29,21 +35,25 @@ const Hero = () => {
             </h1>
           </div>
 
-          {/* Hero img with animation */}
           <img
+            ref={imgRef}
             src="/images/Lansii.png"
             alt="Lana"
-            className={`absolute bottom-0 left-1/2 -translate-x-1/2 z-10 h-[75%] sm:h-[80%] md:h-[95%] w-auto max-w-none object-cover object-top brightness-[1.06] contrast-[0.96] pointer-events-none transition-all duration-1000 delay-200 ease-out ${
-              isLoaded ? "opacity-100 scale-100" : "opacity-0 scale-95"
+            loading="eager"
+            fetchPriority="high"
+            decoding="sync"
+            onLoad={() => setImgReady(true)}
+            className={`absolute bottom-0 left-1/2 -translate-x-1/2 z-10 h-[75%] sm:h-[80%] md:h-[95%] w-auto max-w-none object-cover object-top brightness-[1.06] contrast-[0.96] pointer-events-none transition-all duration-700 ease-out ${
+              imgReady ? "opacity-100 scale-100" : "opacity-0 scale-95"
             }`}
           />
 
           {/* Text with animation */}
           <div
-            className={`relative z-30 w-full flex justify-end pr-[20px] md:pr-[80px] pb-[30px] md:pb-[10%] pointer-events-none mt-auto transition-all duration-1000 delay-150 ease-out ${
+            className={`relative z-30 w-full flex justify-end pr-[20px] md:pr-[80px] pb-[30px] md:pb-[10%] pointer-events-none mt-auto transition-all duration-700 delay-100 ease-out ${
               isLoaded
                 ? "opacity-100 translate-x-0"
-                : "opacity-0 translate-x-16"
+                : "opacity-0 translate-x-12"
             }`}
           >
             <h1 className="font-[Anton] text-[60px] sm:text-[80px] md:text-[130px] lg:text-[150px] leading-[0.85] uppercase text-[#234A5C] tracking-tight">
@@ -58,9 +68,8 @@ const Hero = () => {
       {/* --- Section with Documents and Social Links --- */}
       <section className="bg-[#FFF8E5] w-full pb-20 pt-10 px-4 md:px-[50px] flex justify-center">
         <div className="w-full max-w-[1350px] pl-4 md:pl-[30px]">
-          {/* smooth show */}
           <div
-            className={`hero-actions-row flex flex-col justify-between gap-10 xl:flex-row xl:items-end border-t border-[#90e0ef]/20 xl:border-none pt-8 xl:pt-0 transition-all duration-1000 delay-300 ease-out ${
+            className={`hero-actions-row flex flex-col justify-between gap-10 xl:flex-row xl:items-end border-t border-[#90e0ef]/20 xl:border-none pt-8 xl:pt-0 transition-all duration-700 delay-200 ease-out ${
               isLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}
           >
