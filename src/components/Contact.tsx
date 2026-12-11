@@ -89,9 +89,12 @@ export default function Contact() {
             </h2>
           </div>
 
-          <p className="font-[Amiko] text-[14px] md:text-[15px] leading-[1.65] text-[#234A5C]/90 max-w-[390px] md:text-right">
+          <p className="font-[Amiko] font-semibold text-[16px] md:text-[19px] text-[#234A5C] max-w-[440px] border-l-4 md:border-l-0 md:border-r-4 border-[#F28C38] pl-4 md:pl-0 md:pr-5 md:text-right">
             Have a project in mind, a freelance opportunity, or a role to
-            discuss? Send a message and let’s talk.
+            discuss?{" "}
+            <span className="text-[#F28C38] font-bold">
+              Send a message and let’s talk.
+            </span>
           </p>
         </div>
 
