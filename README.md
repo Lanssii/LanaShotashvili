@@ -1,78 +1,103 @@
-# React + TypeScript + Vite
+# Lana Shotashvili — Personal Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal developer portfolio showcasing selected frontend engineering projects, professional experience, education, certifications, and direct contact functionality.
 
-Currently, two official plugins are available:
+## Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Framework:** React + TypeScript
+- **Build Tool:** Vite
+- **Styling:** Tailwind CSS v4 (`Anton` & `Amiko` typography)
+- **Form Handling & Validation:** React Hook Form + Zod
+- **Email Service:** EmailJS (`@emailjs/browser`)
+- **Animations:** Native CSS transitions & Intersection Observer API
 
-## React Compiler
+## Project Structure
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+```text
+├── public/
+│   ├── images/                         # Project previews, portrait assets, and certificates
+│   ├── Lana_Shotashvili_Resume.pdf     # Printable resume
+│   ├── Lana_Shotashvili_Cover_Letter.pdf
+│   └── favicon.svg
+├── src/
+│   ├── components/
+│   │   ├── Header.tsx                  # Responsive navigation with mobile menu
+│   │   ├── Hero.tsx                    # Intro banner, resume/cover letter actions, social links
+│   │   ├── About.tsx                   # Background and engineering focus
+│   │   ├── Projects.tsx                # Featured work and project showcase grid
+│   │   ├── Experience.tsx              # Career timeline and roles
+│   │   ├── Education.tsx               # Academic background and certifications
+│   │   ├── Skills.tsx                  # Technical stack overview
+│   │   ├── Contact.tsx                 # Validated contact form powered by EmailJS
+│   │   └── Footer.tsx                  # Closing navigation and links
+│   ├── data/                           # Structured content (projects, experience, skills, certificates)
+│   ├── types/                          # TypeScript interfaces for portfolio data models
+│   ├── App.tsx                         # Main layout composition
+│   ├── index.css                       # Global styles and Tailwind configuration
+│   └── main.tsx                        # Application entry point
+├── index.html
+├── package.json
+├── tsconfig.json
+└── vite.config.ts
+```
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+````
 
-## Expanding the ESLint configuration
+## Features
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- **Zero-Dependency Scroll Reveals:** Smooth section and card entrances powered by the browser's native `IntersectionObserver` API.
+- **Type-Safe Content Architecture:** All projects, work experience, skills, and certificates are decoupled into typed data modules under `src/data/` and `src/types/`.
+- **Validated Contact Form:** Schema-validated inputs via Zod and React Hook Form with real-time error states and direct delivery through EmailJS.
+- **Recruiter-Ready Documents:** One-click in-browser viewing for both Resume and Cover Letter PDFs.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Local Setup
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+1. **Clone the repository**
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+git clone [https://github.com/Lanssii/LanaShotashvili.git](https://github.com/Lanssii/LanaShotashvili.git)
+cd LanaShotashvili
 
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+2. **Install dependencies**
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
 
 ```
+
+3. **Configure environment variables**
+   Create a `.env` file in the root directory and add your EmailJS credentials:
+
+```env
+VITE_EMAILJS_SERVICE_ID=your_service_id
+VITE_EMAILJS_TEMPLATE_ID=your_template_id
+VITE_EMAILJS_PUBLIC_KEY=your_public_key
+
+```
+
+4. **Start the development server**
+
+```bash
+npm run dev
+
+```
+
+## Scripts
+
+- `npm run dev` — Starts the local Vite development server
+- `npm run build` — Runs TypeScript type-checking (`tsc -b`) and builds for production
+- `npm run preview` — Previews the production build locally
+- `npm run lint` — Runs ESLint across the codebase
+
+## Contact
+
+- **LinkedIn:** [Lana Shotashvili](https://www.linkedin.com/in/lana-shotashvili-834aa9384/)
+- **GitHub:** [@Lanssii](https://github.com/Lanssii)
+- **Email:** shotashvililana@gmail.com
+
+```
+
+```
+````
