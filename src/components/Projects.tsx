@@ -1,21 +1,52 @@
+import { useEffect, useRef, useState } from "react";
 import { projects } from "../data/projects";
 
 export default function Projects() {
   const [featuredProject, ...gridProjects] = projects;
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect(); // Trigger animation once
+        }
+      },
+      { threshold: 0.15 } // Triggers when 15% of the section is visible
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section
-      className="bg-[#FFF8E5] w-full py-20 px-4 md:px-[50px] flex justify-center border-b border-[#d6d3cc]/50"
+      ref={sectionRef}
+      className="bg-[#FFF8E5] w-full py-20 px-4 md:px-[50px] flex justify-center border-b border-[#d6d3cc]/50 overflow-hidden"
       id="projects"
     >
       <div className="w-full max-w-[1350px]">
-        <div className="flex justify-between items-center mb-10 md:mb-16">
+        {/* Header */}
+        <div
+          className={`flex justify-between items-center mb-10 md:mb-16 transition-all duration-700 ease-out ${
+            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+          }`}
+        >
           <span className="font-[Amiko] font-bold text-[#F28C38] text-[10px] md:text-xs uppercase tracking-[0.2em]">
             Selected Work
           </span>
         </div>
 
-        <h2 className="font-[Anton] text-[60px] sm:text-[80px] md:text-[110px] leading-[0.85] uppercase text-[#234A5C] tracking-tight mb-12 md:mb-20">
+        <h2
+          className={`font-[Anton] text-[60px] sm:text-[80px] md:text-[110px] leading-[0.85] uppercase text-[#234A5C] tracking-tight mb-12 md:mb-20 transition-all duration-700 delay-100 ease-out ${
+            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+          }`}
+        >
           Projects
         </h2>
 
@@ -26,7 +57,11 @@ export default function Projects() {
               href={featuredProject.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="relative w-full lg:w-[60%] aspect-[4/3] lg:aspect-[16/10] rounded-3xl overflow-hidden bg-[#e8e1d5]"
+              className={`relative w-full lg:w-[60%] aspect-[4/3] lg:aspect-[16/10] rounded-3xl overflow-hidden bg-[#e8e1d5] transition-all duration-1000 delay-200 ease-out ${
+                isVisible
+                  ? "opacity-100 translate-x-0"
+                  : "opacity-0 -translate-x-10"
+              }`}
             >
               <div className="absolute inset-0 bg-black/5 group-hover:bg-transparent transition-colors duration-500 z-10" />
               <img
@@ -37,7 +72,13 @@ export default function Projects() {
             </a>
 
             {/* Marketing Text */}
-            <div className="w-full lg:w-[40%] flex flex-col items-start lg:pl-6">
+            <div
+              className={`w-full lg:w-[40%] flex flex-col items-start lg:pl-6 transition-all duration-1000 delay-300 ease-out ${
+                isVisible
+                  ? "opacity-100 translate-x-0"
+                  : "opacity-0 translate-x-10"
+              }`}
+            >
               <h3 className="font-[Anton] text-[32px] md:text-[45px] lg:text-[50px] leading-[1.05] uppercase text-[#234A5C] mb-4">
                 Creating websites that{" "}
                 <span className="text-[#F28C38]">put you ahead</span> of
@@ -88,12 +129,17 @@ export default function Projects() {
             </div>
           </div>
 
-          {/* All [Projects */}
+          {/* All Projects */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
-            {gridProjects.map((project) => (
+            {gridProjects.map((project, idx) => (
               <div
                 key={project.id}
-                className="group flex flex-col bg-white/40 border border-[#d6d3cc] rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-[#234A5C]/30"
+                style={{ transitionDelay: `${350 + idx * 120}ms` }}
+                className={`group flex flex-col bg-white/40 border border-[#d6d3cc] rounded-2xl overflow-hidden transition-all duration-700 ease-out hover:-translate-y-1 hover:shadow-xl hover:border-[#234A5C]/30 ${
+                  isVisible
+                    ? "opacity-100 translate-y-0"
+                    : "opacity-0 translate-y-10"
+                }`}
               >
                 <a
                   href={project.link}
@@ -128,9 +174,9 @@ export default function Projects() {
 
                   {/* Tech Stack */}
                   <div className="flex flex-wrap gap-2 mb-6 mt-auto">
-                    {project.tags.map((tag, idx) => (
+                    {project.tags.map((tag, tagIdx) => (
                       <span
-                        key={idx}
+                        key={tagIdx}
                         className="font-[Amiko] bg-[#234A5C]/5 text-[#234A5C] px-2 py-1 rounded text-[9px] md:text-[10px] font-bold uppercase tracking-wider"
                       >
                         {tag}
