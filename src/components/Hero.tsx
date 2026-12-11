@@ -31,7 +31,7 @@ const Hero = () => {
 
           {/* Hero img with animation */}
           <img
-            src="/images/hero-me.png"
+            src="/images/Lansii.png"
             alt="Lana"
             className={`absolute bottom-0 left-1/2 -translate-x-1/2 z-10 h-[75%] sm:h-[80%] md:h-[95%] w-auto max-w-none object-cover object-top brightness-[1.06] contrast-[0.96] pointer-events-none transition-all duration-1000 delay-200 ease-out ${
               isLoaded ? "opacity-100 scale-100" : "opacity-0 scale-95"
@@ -72,9 +72,11 @@ const Hero = () => {
               <div className="flex flex-wrap items-center gap-4">
                 <a
                   href="/Lana_Shotashvili_Resume.pdf"
-                  download="Lana_Shotashvili_Resume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="group inline-flex items-center gap-2.5 rounded-xl bg-[#F28C38] px-5 md:px-6 py-3 md:py-3.5 text-[10px] md:text-xs font-[Amiko] font-bold uppercase tracking-wider text-white shadow-md transition-all duration-300 hover:-translate-y-1 hover:bg-[#234A5C] hover:shadow-lg"
                 >
+                  <span>View Resume</span>
                   <svg
                     viewBox="0 0 24 24"
                     className="h-4 w-4"
@@ -83,16 +85,16 @@ const Hero = () => {
                     strokeWidth="2"
                     aria-hidden="true"
                   >
-                    <path d="M12 3v12"></path>
-                    <path d="m7 10 5 5 5-5"></path>
-                    <path d="M5 21h14"></path>
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
                   </svg>
-                  <span>Download Resume</span>
                 </a>
 
                 <a
                   href="/Lana_Shotashvili_Cover_Letter.pdf"
-                  download="Lana_Shotashvili_Cover_Letter.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="group inline-flex items-center gap-2.5 rounded-xl border-2 border-[#234A5C]/20 bg-transparent px-5 md:px-6 py-3 md:py-3.5 text-[10px] md:text-xs font-[Amiko] font-bold uppercase tracking-wider text-[#234A5C] transition-all duration-300 hover:-translate-y-1 hover:border-[#234A5C] hover:bg-[#234A5C] hover:text-[#FFF8E5]"
                 >
                   <svg
